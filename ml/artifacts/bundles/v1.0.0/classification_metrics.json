@@ -1,0 +1,43 @@
+{
+  "model_name": "GradientBoostingClassifier",
+  "is_calibrated": true,
+  "calibration_method": "isotonic",
+  "feature_schema_version": "1.0",
+  "dataset_version": "ds_v1.0.0_synthetic",
+  "seed": 42,
+  "cv_metric": "Macro F1",
+  "cv_macro_f1": 0.832,
+  "cv_scores_all_candidates": {
+    "LogisticRegression": 0.81,
+    "RandomForestClassifier": 0.811,
+    "GradientBoostingClassifier": 0.832
+  },
+  "test_accuracy": 0.863,
+  "test_macro_precision": 0.886,
+  "test_macro_recall": 0.84,
+  "test_macro_f1": 0.858,
+  "test_weighted_f1": 0.863,
+  "high_risk_recall": 0.76,
+  "high_risk_precision": 0.974,
+  "multiclass_brier_score": 0.2231,
+  "confusion_matrix": [
+    [
+      137,
+      16,
+      0
+    ],
+    [
+      15,
+      101,
+      1
+    ],
+    [
+      0,
+      12,
+      38
+    ]
+  ],
+  "training_time_seconds": 8.443,
+  "artifact_checksum": "88ecef5487785fb0f713c79a5a460d5c966292b2d5a1770f7fe0cd46b7f7a325",
+  "created_at": "2026-09-14T15:13:19.273659+00:00"
+}

@@ -1,0 +1,82 @@
+version: '3.8'
+
+networks:
+  edupredict_internal:
+    internal: true
+  edupredict_public:
+    driver: bridge
+
+services:
+  # Isolated PostgreSQL Database (Internal only, not published to host)
+  db:
+    image: postgres:16-alpine
+    container_name: edupredict_db_prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-edupredict}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - edupredict_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-edupredict}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Hardened Backend API & ML Service (Runs as non-root user edupredict)
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: edupredict_backend_prod
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - APP_NAME=EduPredict
+      - APP_ENV=production
+      - DEBUG=false
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-edupredict}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - SESSION_COOKIE_SECURE=true
+      - SESSION_COOKIE_SAMESITE=lax
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-https://edupredict.university.edu}
+      - RATE_LIMIT_ENABLED=true
+      - DEMO_MODE=false
+      - ACTIVE_MODEL_BUNDLE=bundle_v1.0.0
+    networks:
+      - edupredict_internal
+      - edupredict_public
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    volumes:
+      - ./ml/artifacts:/app/ml/artifacts:ro
+
+  # Standalone Frontend Runner (Runs as non-root user nextjs)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: edupredict_frontend_prod
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-https://edupredict.university.edu/api/v1}
+    ports:
+      - "3000:3000"
+    networks:
+      - edupredict_public
+
+volumes:
+  postgres_data:
+    driver: local

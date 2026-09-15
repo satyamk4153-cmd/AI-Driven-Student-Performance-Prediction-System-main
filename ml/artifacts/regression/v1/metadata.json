@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "model_type": "REGRESSION",
+  "algorithm": "GradientBoostingRegressor",
+  "feature_schema_version": "1.0",
+  "features": [
+    "attendance_percentage",
+    "previous_semester_score",
+    "previous_gpa",
+    "internal_assessment_score",
+    "assignment_average",
+    "quiz_average",
+    "midterm_score",
+    "study_hours_per_week",
+    "participation_score",
+    "completed_assignments_ratio",
+    "recent_test_average",
+    "backlog_count",
+    "subject_count",
+    "late_submission_ratio",
+    "performance_trend",
+    "attendance_trend",
+    "recent_decline"
+  ],
+  "training_timestamp": "2026-09-14T13:55:41.776886+00:00",
+  "dataset_samples": 1600,
+  "train_samples": 1280,
+  "test_samples": 320,
+  "status": "VALIDATED"
+}

@@ -1,0 +1,139 @@
+{
+  "best_model": "RandomForestClassifier",
+  "accuracy": 0.834,
+  "macro_f1": 0.822,
+  "high_risk_recall": 0.82,
+  "high_risk_precision": 0.774,
+  "confusion_matrix": [
+    [
+      134,
+      19,
+      0
+    ],
+    [
+      13,
+      92,
+      12
+    ],
+    [
+      0,
+      9,
+      41
+    ]
+  ],
+  "labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "candidate_comparison": {
+    "LogisticRegression": {
+      "accuracy": 0.834,
+      "macro_precision": 0.811,
+      "macro_recall": 0.825,
+      "macro_f1": 0.818,
+      "weighted_f1": 0.835,
+      "high_risk_recall": 0.82,
+      "high_risk_precision": 0.745,
+      "confusion_matrix": [
+        [
+          137,
+          16,
+          0
+        ],
+        [
+          14,
+          89,
+          14
+        ],
+        [
+          0,
+          9,
+          41
+        ]
+      ],
+      "training_time_seconds": 0.0341
+    },
+    "RandomForestClassifier": {
+      "accuracy": 0.834,
+      "macro_precision": 0.817,
+      "macro_recall": 0.827,
+      "macro_f1": 0.822,
+      "weighted_f1": 0.835,
+      "high_risk_recall": 0.82,
+      "high_risk_precision": 0.774,
+      "confusion_matrix": [
+        [
+          134,
+          19,
+          0
+        ],
+        [
+          13,
+          92,
+          12
+        ],
+        [
+          0,
+          9,
+          41
+        ]
+      ],
+      "training_time_seconds": 0.3912
+    },
+    "GradientBoostingClassifier": {
+      "accuracy": 0.863,
+      "macro_precision": 0.88,
+      "macro_recall": 0.843,
+      "macro_f1": 0.858,
+      "weighted_f1": 0.863,
+      "high_risk_recall": 0.78,
+      "high_risk_precision": 0.951,
+      "confusion_matrix": [
+        [
+          137,
+          16,
+          0
+        ],
+        [
+          15,
+          100,
+          2
+        ],
+        [
+          0,
+          11,
+          39
+        ]
+      ],
+      "training_time_seconds": 2.7689
+    },
+    "XGBoostClassifier": {
+      "accuracy": 0.872,
+      "macro_precision": 0.876,
+      "macro_recall": 0.849,
+      "macro_f1": 0.861,
+      "weighted_f1": 0.872,
+      "high_risk_recall": 0.78,
+      "high_risk_precision": 0.907,
+      "confusion_matrix": [
+        [
+          141,
+          12,
+          0
+        ],
+        [
+          14,
+          99,
+          4
+        ],
+        [
+          0,
+          11,
+          39
+        ]
+      ],
+      "training_time_seconds": 0.6476
+    }
+  }
+}

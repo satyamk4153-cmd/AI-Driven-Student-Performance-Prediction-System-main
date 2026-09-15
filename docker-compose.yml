@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # Database Service (PostgreSQL)
+  db:
+    image: postgres:16-alpine
+    container_name: edupredict_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-edupredict_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-edupredict}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-edupredict}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API & ML Service
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: edupredict_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - APP_NAME=EduPredict
+      - APP_ENV=development
+      - DEBUG=true
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-edupredict_secret}@db:5432/${POSTGRES_DB:-edupredict}
+      - SESSION_SECRET=${SESSION_SECRET:-dev_insecure_session_secret_for_local_testing_only_32b}
+      - SESSION_COOKIE_SECURE=false
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+      - DEMO_MODE=true
+      - ACTIVE_MODEL_BUNDLE=bundle_v1.0.0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ml/artifacts:/app/ml/artifacts
+
+  # Frontend Next.js Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: edupredict_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres_data:
+    driver: local

@@ -1,0 +1,32 @@
+{
+  "model_name": "RidgeRegression",
+  "feature_schema_version": "1.0",
+  "dataset_version": "ds_v1.0.0_synthetic",
+  "seed": 42,
+  "cv_metric": "MAE",
+  "cv_mae": 2.663,
+  "cv_scores_all_candidates": {
+    "RidgeRegression": 2.663,
+    "RandomForestRegressor": 2.963,
+    "GradientBoostingRegressor": 2.812,
+    "XGBoostRegressor": 2.814
+  },
+  "test_mae": 2.791,
+  "test_rmse": 3.484,
+  "test_r2": 0.922,
+  "test_median_ae": 2.303,
+  "training_time_seconds": 0.006,
+  "conformal_calibration": {
+    "method": "conformal_residual_quantile",
+    "coverage_target": 0.9,
+    "conformal_quantile": 5.434,
+    "empirical_test_coverage": 0.878,
+    "calibration_sample_size": 1280
+  },
+  "artifact_checksums": {
+    "regression_model": "e37cad42a086285465e33dba91968a3e2e8ed726ba92dd643c2adcc3e3444fea",
+    "scaler": "66f7dd87cdbd41be29b057309d6f1efc63002714c59ae1830db8f8975acea90f",
+    "explainer": "ef92b20a6c43aa9f2b9f227eff365ce94aed90ed3d1a26bdd833e5f7a2dc9a86"
+  },
+  "created_at": "2026-09-14T17:45:34.459477+00:00"
+}

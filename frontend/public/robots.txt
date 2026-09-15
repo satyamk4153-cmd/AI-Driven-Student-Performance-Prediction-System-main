@@ -1,0 +1,11 @@
+# EduPredict Academic Intelligence Platform
+# Disallow indexing of private student analytics and faculty records
+User-agent: *
+Disallow: /student/
+Disallow: /faculty/
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+Allow: /login
+Allow: /forgot-password
+Allow: /reset-password

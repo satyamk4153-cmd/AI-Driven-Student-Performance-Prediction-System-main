@@ -1,0 +1,44 @@
+{
+  "version_tag": "bundle_v1.0.0",
+  "feature_schema_version": "1.0",
+  "training_dataset_version": "ds_v1.0.0_synthetic",
+  "preprocessing_version": "1.0",
+  "dataset_type": "SYNTHETIC",
+  "regression": {
+    "algorithm": "RidgeRegression",
+    "artifact_file": "regression_model.joblib",
+    "scaler_file": "scaler.joblib",
+    "explainer_file": "explainer.joblib",
+    "checksum": "e37cad42a086285465e33dba91968a3e2e8ed726ba92dd643c2adcc3e3444fea",
+    "metrics": {
+      "test_mae": 2.791,
+      "test_rmse": 3.484,
+      "test_r2": 0.922,
+      "test_median_ae": 2.303,
+      "cv_mae": 2.663
+    },
+    "conformal_calibration": {
+      "method": "conformal_residual_quantile",
+      "coverage_target": 0.9,
+      "conformal_quantile": 5.434,
+      "empirical_test_coverage": 0.878,
+      "calibration_sample_size": 1280
+    }
+  },
+  "classification": {
+    "algorithm": "GradientBoostingClassifier",
+    "artifact_file": "classification_model.joblib",
+    "checksum": "88ecef5487785fb0f713c79a5a460d5c966292b2d5a1770f7fe0cd46b7f7a325",
+    "is_calibrated": true,
+    "calibration_method": "isotonic",
+    "metrics": {
+      "test_accuracy": 0.863,
+      "test_macro_f1": 0.858,
+      "test_weighted_f1": 0.863,
+      "high_risk_recall": 0.76,
+      "high_risk_precision": 0.974,
+      "multiclass_brier_score": 0.2231
+    }
+  },
+  "created_at": "2026-09-14T15:15:00Z"
+}
